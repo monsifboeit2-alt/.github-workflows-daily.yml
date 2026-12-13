@@ -1,0 +1,20 @@
+
+name: Fortnite Cups Discord Updates
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Fortnite update
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+        run: |
+          curl -H "Content-Type: application/json" \
+          -d '{"username":"Fortnite Cups","content":"🏆 **Fortnite Competitive Daily Update!**\n\nBekijk de officiële Fortnite Cups, FNCS en speelschema’s hier:\nhttps://www.fortnite.com/competitive"}' \
+          "$WEBHOOK"
+
